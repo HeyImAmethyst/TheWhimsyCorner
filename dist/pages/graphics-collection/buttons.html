@@ -21,10 +21,10 @@
 
 
 
-<link href ="../../../css/shared.css?nocache=1794237297767" rel= "stylesheet">
+<link href ="../../../css/shared.css?nocache=1798660538431" rel= "stylesheet">
 
-<script src="../../../js/mouseSparkle.js?nocache=1794237297767"></script>
-<script src="../../../js/freezeGif.js?nocache=1794237297767" defer></script>
+<script src="../../../js/mouseSparkle.js?nocache=1798660538431"></script>
+<script src="../../../js/freezeGif.js?nocache=1798660538431" defer></script>
 
 <script src="https://u.widget.st/ar.js"></script>
 
@@ -32,6 +32,8 @@
   </head>
   
   <body>
+
+    <div class="falling-snow"></div>
 
     <div id= "main-container">
 
@@ -182,7 +184,7 @@
 
       
 <link
-  href="../../../css/graphicsCollection.css?nocache=1794237297767"
+  href="../../../css/graphicsCollection.css?nocache=1798660538431"
   rel="stylesheet"
 />
 
@@ -311,7 +313,7 @@
       >
         <img class="freeze" src="https://files.catbox.moe/6wdzd0.gif" />
       </a>
-
+151x246
       <a
         class="enlarge"
         href="https://lockheartlove.neocities.org/graphics/buttons"
@@ -489,13 +491,85 @@
         </div>
 
         <div id="timeAndDateContent">
-            <iframe src="https://free.timeanddate.com/clock/iagegze0/n179/fs24/fc695887/tct/pct" frameborder="0" width="193" height="30" allowtransparency="true">
+            
 
             </iframe>  
 
             
             
-            <script type="text/javascript" src="//w.24timezones.com/l.js" async></script>
+            
+            
+            <style>
+                .clock {
+                box-sizing: border-box;
+                width: 220px;
+                padding: 10px;
+                margin: 10px auto;
+                background: url(https://i.ibb.co/HCJ4d2n/checkn-pur.gif);
+                border: 1px solid #c9bfc5;
+                border-radius: 5px 5px 1px 1px;
+                box-shadow: 3px 3px 0 #e8dce3;
+                }
+
+                .clock-screen {
+                padding: 14px 5px;
+                background: #f9edf3;
+                border: 1px dotted #c4b1bc;
+                text-align: center;
+                font-family: ms gothic;
+                }
+
+                #clock-time {
+                color: #77636e;
+                font-size: 29px;
+                font-weight: bold;
+                letter-spacing: 2px;
+                }
+
+                #clock-date {
+                margin-top: 6px;
+                color: #8c7d85;
+                font-size: 11px;
+                text-transform: lowercase;
+                }
+            </style>
+
+            <div class="clock">
+            <div class="clock-screen">
+                <div id="clock-time"></div>
+                <div id="clock-date"></div>
+            </div>
+            </div>
+
+                
+            <script>
+                (function() {
+                function updateClock() {
+                    const now = new Date();
+
+                    document.getElementById("clock-time").textContent =
+                    now.toLocaleTimeString("en-US", {
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit",
+                        hour12: true
+                    });
+
+                    document.getElementById("clock-date").textContent =
+                    now.toLocaleDateString("en-US", {
+                        weekday: "long",
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric"
+                    });
+                }
+
+                updateClock();
+                setInterval(updateClock, 1000);
+                })();
+            </script>
+
+
         </div>
 
         <ws-widget type="status" iid="14251"></ws-widget>
